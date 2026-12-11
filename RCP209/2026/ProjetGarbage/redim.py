@@ -6,7 +6,7 @@ source_dir = "C:\\Users\\frede\\Repo\\Datalake\\archive\\original"
 destination_dir = "C:\\Users\\frede\\Repo\\Datalake\\archive\\original_resized"
 
 # Dimensions souhaitées
-target_size = (224, 224)
+target_size = (244, 244)
 
 # Extensions des images acceptées
 extensions = (".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp")

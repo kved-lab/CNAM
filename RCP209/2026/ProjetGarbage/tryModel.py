@@ -8,6 +8,8 @@ data = load_files(
     shuffle=False
 )
 
+data_10 = data.sample(frac=0.10, random_state=42)
+
 image_paths = data.filenames
 labels = data.target
 class_names = data.target_names
@@ -67,7 +69,7 @@ for path, label in zip(image_paths, labels):
 X = np.array(X, dtype=np.uint8)
 y = np.array(y)
 
-
+print("fin de transformation des images en vecteurs numériques")
 #. Diviser le dataset en apprentissage et test
 
 
@@ -92,7 +94,7 @@ print("y_test :", y_test.shape)
 
 from sklearn.tree import DecisionTreeClassifier
 
-model = DecisionTreeClassifier(
+modelDecisionTree = DecisionTreeClassifier(
     criterion="gini",
     max_depth=15,
     min_samples_split=10,
@@ -101,7 +103,7 @@ model = DecisionTreeClassifier(
 )
 
 # Entraînement
-model.fit(X_train, y_train)
+modelDecisionTree.fit(X_train, y_train)
 
 print("Entraînement terminé !")
 
@@ -115,7 +117,7 @@ from sklearn.metrics import (
 )
 
 # Prédictions
-y_pred = model.predict(X_test)
+y_pred = modelDecisionTree.predict(X_test)
 
 # Accuracy
 accuracy = accuracy_score(y_test, y_pred)
@@ -178,7 +180,112 @@ from sklearn.tree import plot_tree
 plt.figure(figsize=(25, 12))
 
 plot_tree(
-    model,
+    modelDecisionTree,
+    feature_names=None,
+    class_names=class_names,
+    filled=True,
+    max_depth=3,
+    fontsize=8
+)
+
+plt.title("Arbre de décision")
+plt.show()
+
+
+# -------------------------------------------------------------------------"
+
+#. Construire et entraîner un perceptron à une couche 
+
+
+from sklearn.tree import DecisionTreeClassifier
+
+modelDecisionTree = DecisionTreeClassifier(
+    criterion="gini",
+    max_depth=15,
+    min_samples_split=10,
+    min_samples_leaf=5,
+    random_state=42
+)
+
+# Entraînement
+modelDecisionTree.fit(X_train, y_train)
+
+print("Entraînement terminé !")
+
+
+#Évaluer les performances du modèle
+
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix
+)
+
+# Prédictions
+y_pred = modelDecisionTree.predict(X_test)
+
+# Accuracy
+accuracy = accuracy_score(y_test, y_pred)
+
+print("Accuracy :", accuracy)
+
+# Rapport de classification
+print(
+    classification_report(
+        y_test,
+        y_pred,
+        target_names=class_names
+    )
+)
+
+# Matrice de confusion
+cm = confusion_matrix(y_test, y_pred)
+
+print("Matrice de confusion :")
+print(cm)
+
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(10, 8))
+
+plt.imshow(cm, interpolation="nearest")
+
+plt.title("Matrice de confusion - Decision Tree")
+plt.xlabel("Classe prédite")
+plt.ylabel("Classe réelle")
+
+#Visualiser la matrice de confusion
+
+plt.xticks(
+    range(len(class_names)),
+    class_names,
+    rotation=45
+)
+
+plt.yticks(
+    range(len(class_names)),
+    class_names
+)
+
+plt.colorbar()
+
+for i in range(len(class_names)):
+    for j in range(len(class_names)):
+        plt.text(j, i, cm[i, j],
+                 ha="center", va="center")
+
+plt.tight_layout()
+plt.show()
+
+
+## Visaulaiser l'arbre de décision 
+
+from sklearn.tree import plot_tree
+
+plt.figure(figsize=(25, 12))
+
+plot_tree(
+    modelDecisionTree,
     feature_names=None,
     class_names=class_names,
     filled=True,
