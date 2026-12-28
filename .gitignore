@@ -1,3 +1,5 @@
 .venv/
 __pycache__/
 *.pyc
+/.venv/
+/RCP209/2026/ProjetGarbage/data/

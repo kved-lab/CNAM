@@ -105,7 +105,7 @@ def train_random_forest(dataset_path, parametres):
     plt.show()
 
 
-def train_resnet(dataset_path):
+def train_resnet(dataset_path, parametres):
     print("récupération des données pour le réseau ResNet")
     data = load_files(
         dataset_path,
@@ -142,15 +142,18 @@ def train_resnet(dataset_path):
 
     # weights.transforms() renvoie le pré-traitement (redimensionnement, normalisation)
     # attendu par le modèle pré-entraîné que nous utiliserons plus bas
-    weights = ResNet50_Weights.DEFAULT
+    weights = parametres['weights']
     preprocess = weights.transforms()
     X_preprocessed = torch.stack([preprocess(img) for img in X_tensor])
 
     dataset = TensorDataset(X_preprocessed, y_tensor)
 
-    #utiliser la moitier des données pour l'entrainement et l'autre moitié pour le test
-    n_train = len(dataset) // 2
+    #utiliser 80% des données pour l'entrainement et 20% pour le test
+    n_train = len(dataset) * 80//100
     n_test = len(dataset) - n_train
+    print("total",len(dataset))
+    print("Entrainement",n_train)
+    print("Test",n_test)
     train_dataset, test_dataset = random_split(dataset, [n_train, n_test], generator=generator)
 
     batch_size = 30
@@ -160,7 +163,7 @@ def train_resnet(dataset_path):
     test_loader = DataLoader(test_dataset, batch_size=batch_size)
 
     #Chargement du modèle ResNet50 pré-entraîné sur ImageNet
-    model = resnet50(weights=weights)
+    model = resnet50(**parametres)
 
     print("Classes :", train_loader.dataset.dataset.tensors[1].unique())
 
@@ -264,14 +267,14 @@ def train_resnet(dataset_path):
 
 def train_mlp_classifier(dataset_path,parametres):
     print("Chargement des données depuis :", dataset_path)
+    
     data = load_files(
         dataset_path,
         load_content=False,
         shuffle=False
     )
     print(data.filenames.shape)
-    print(data.target.shape)
-
+    
     class_names = data.target_names
 
     X = Transform_vect_num(data.filenames)
@@ -318,6 +321,12 @@ def train_mlp_classifier(dataset_path,parametres):
     #print("Meilleure taille :", grid.best_params_["mlpclassifier__hidden_layer_sizes"])
     #print("Meilleur score CV :", grid.best_score_)
 
+    mlp = model.named_steps["mlpclassifier"]
+
+    print("Nombre d'itérations :", mlp.n_iter_)
+    print("Score de validation :", mlp.best_validation_score_)
+
+
     # Prédiction
     y_pred = model.predict(X_test)
 
@@ -325,6 +334,8 @@ def train_mlp_classifier(dataset_path,parametres):
         classification_report,
         confusion_matrix
     )
+
+
 
     # Rapport de classification
     print(
