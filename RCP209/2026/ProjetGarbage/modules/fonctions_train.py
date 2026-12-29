@@ -1,7 +1,7 @@
 
 from fonctions import Transform_vect_num
 import torch
-from torchvision.models import resnet50, ResNet50_Weights
+from torchvision.models import resnet50
 from torch.utils.data import TensorDataset, DataLoader, random_split
 from sklearn.datasets import load_files
 import torch.nn as nn
@@ -13,7 +13,6 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.tree import DecisionTreeClassifier
 
 
 def train_random_forest(dataset_path, parametres):
