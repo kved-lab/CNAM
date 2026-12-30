@@ -1,12 +1,11 @@
 
-from fonctions import Transform_vect_num
+from .fonctions import Transform_vect_num, load_images, hash_5_characters
 import torch
 from torchvision.models import resnet50
 from torch.utils.data import TensorDataset, DataLoader, random_split
 from sklearn.datasets import load_files
 import torch.nn as nn
 import os
-from fonctions import load_images, hash_5_characters
 from sklearn.model_selection import GridSearchCV
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline

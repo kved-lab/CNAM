@@ -1,17 +1,18 @@
               precision    recall  f1-score   support
 
-battery       	0.89      0.86      0.88       238
-biological   	0.89      0.93      0.91       224
-cardboard  	0.78      0.87      0.82       236
-clothes        	0.94      0.90      0.92       212
-glass     	0.76      0.72      0.74       226
-metal       	0.69      0.71      0.70       225
-paper       	0.73      0.71      0.72       239
-plastic       	0.72      0.73      0.72       229
-shoes       	0.89      0.83      0.86       212
-trash       	0.75      0.77      0.76       224
+battery       	0.90      0.89      0.90        94
+biological      0.89      0.92      0.91        92
+cardboard       0.84      0.92      0.88        95
+clothes       	0.97      0.90      0.93        98
+glass       	0.84      0.73      0.78        92
+metal       	0.76      0.67      0.71        90
+paper       	0.76      0.78      0.77        87
+plastic       	0.81      0.73      0.77        92
+shoes       	0.83      0.95      0.89        82
+trash       	0.76      0.89      0.82        84
 
-accuracy                       	    0.80      2265
-macro avg       0.80      0.80      0.80      2265
-weighted avg    0.80      0.80      0.80      2265
+accuracy         	                0.84       906
+macro avg       0.84      0.84      0.84       906
+weighted avg    0.84      0.84      0.84       906
+
 
